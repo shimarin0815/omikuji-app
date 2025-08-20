@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>おみくじアプリ</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; margin-top: 80px; }
+    h1 { font-size: 28px; }
+    #result { font-size: 48px; font-weight: 800; margin-top: 24px; color: #d35400; }
+    button {
+      font-size: 18px; padding: 12px 24px; border: none; border-radius: 10px;
+      background: #2563eb; color: #fff; cursor: pointer;
+    }
+    button:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <h1>🎍 おみくじアプリ</h1>
+  <button id="draw">おみくじを引く</button>
+  <div id="result"></div>
+
+  <script>
+    // ① 結果の候補（配列）
+    const results = ["大吉", "中吉", "小吉", "吉", "凶"];
+
+    // ② ボタンと表示場所を取得
+    const btn = document.getElementById("draw");
+    const result = document.getElementById("result");
+
+    // ③ ボタンが押されたら実行する処理
+    btn.addEventListener("click", () => {
+      // 0以上1未満の小数をランダムに作る（例: 0.1234）
+      const r = Math.random();
+      // 配列の長さをかけて、0〜4のどれかの数にする → 小数点を切り捨て
+      const index = Math.floor(r * results.length);
+      // index番目の文字（大吉など）を取り出す
+      const fortune = results[index];
+      // 画面に表示
+      result.textContent = `あなたの運勢は「${fortune}」です！`;
+    });
+  </script>
+</body>
+</html>
